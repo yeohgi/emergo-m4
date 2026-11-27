@@ -1,19 +1,21 @@
-require_relative 'src/ActionResult'
-require_relative 'src/Board'
-require_relative 'src/CaptureValidationContext'
-require_relative 'src/Cell'
-require_relative 'src/Checker'
-require_relative 'src/Coordinate'
+# from rails app
+require_relative 'WebEmergo/app/models/action_result'
+require_relative 'WebEmergo/app/models/board'
+require_relative 'WebEmergo/app/models/capture_validation_context'
+require_relative 'WebEmergo/app/models/cell'
+require_relative 'WebEmergo/app/models/checker'
+require_relative 'WebEmergo/app/models/coordinate'
+require_relative 'WebEmergo/app/models/emergo_logic'
+require_relative 'WebEmergo/app/models/emergo_session'
+require_relative 'WebEmergo/app/models/game_state'
+require_relative 'WebEmergo/app/models/movement_validation_context'
+require_relative 'WebEmergo/app/models/placement_validation_context'
+require_relative 'WebEmergo/app/models/player'
+require_relative 'WebEmergo/app/models/stack'
+
+# terminal specific
 require_relative 'src/EmergoDisplay'
 require_relative 'src/EmergoInput'
-require_relative 'src/EmergoLogic'
-require_relative 'src/EmergoSession'
-require_relative 'src/GameState'
-require_relative 'src/MovementValidationContext'
-
-require_relative 'src/PlacementValidationContext'
-require_relative 'src/Player'
-require_relative 'src/Stack'
 
 game = EmergoInput.new()
 game.start_game()
