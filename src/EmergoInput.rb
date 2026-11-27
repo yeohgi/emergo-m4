@@ -6,10 +6,11 @@ class EmergoInput
     end
 
     def start_game()
+        @display.draw_game(@session.game_state()) # Display board before first prompt
         while @running
             input_string = @display.prompt_user()
-            handle_action_request(input_string)
-            if @running
+            success = handle_action_request(input_string)
+            if @running && success # Only clear and show a new game when an action is successful
                 @display.draw_game(@session.game_state())
             end
         end
