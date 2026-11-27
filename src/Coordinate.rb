@@ -14,4 +14,8 @@ class Coordinate
     def col()
         return @col
     end 
+
+    def to_s()
+        "#{@row},#{@col}"
+    end
 end

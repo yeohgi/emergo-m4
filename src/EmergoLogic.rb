@@ -80,23 +80,23 @@ class EmergoLogic
     # This method checks if the game has ended to return the current result of
     # the game board.
     def game_result(players, current_player)
-        hands_empty = true
-        players.each do |player|
-            if player.checkers_in_hand > 0
-                hands_empty = false
-                break
-            end
+        white_stacks = black_stacks = 0  
+        
+        # count number of stacks each color has
+        @board.cell_owners.each do |col|
+            white_stacks += col.count(:WHITE)
+            black_stacks += col.count(:BLACK)
         end
-        if hands_empty
-            white_stacks = black_stacks = 0
-            owners = @board.cell_owners
-            owners.each do |col|
-                white_stacks += col.count(:WHITE)
-                black_stacks += col.count(:BLACK)
-            end
-            return :BLACK_WINS if black_stacks > 0 && white_stacks == 0
-            return :WHITE_WINS if white_stacks > 0 && black_stacks == 0
-        end
+
+        # count how many checkers each player has in their hand
+        white_hand = players.find { |player| player.color == :WHITE }.checkers_in_hand
+        black_hand = players.find { |player| player.color == :BLACK }.checkers_in_hand
+
+        # if a player has no more checkers and stacks they lose
+        return :BLACK_WINS if white_stacks == 0 && white_hand == 0
+        return :WHITE_WINS if black_stacks == 0 && black_hand == 0
+
+        # if neither player has lost check for a draw
         return :DRAW if draw_if_no_win?(current_player)
         :IN_PROGRESS
     end
