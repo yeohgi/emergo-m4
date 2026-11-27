@@ -54,10 +54,10 @@ class EmergoLogic
             return "This action is invalid, it is not #{context.requesting_player.color}'s turn"
         end
         if !matching_phase(context.get_phase, :CAPTURE)
-            return "this action is invalid, the game phase is not in capturing."
+            return "This action is invalid, the game phase is not in capturing."
         end
         if !matches_chain_capture_coord?(context.capturer_coord, context.chain_capture)
-            return "this action is invalid, player must move the stack located at #{context.chain_capture.coord} to continue a chain capture."
+            return "This action is invalid, player must move the stack located at #{context.chain_capture.coord} to continue a chain capture."
         end
         validate_capture_jump(context.capturer_coord, context.capturee_stack,
                               context.last_capture_coord, context.requesting_player.color)

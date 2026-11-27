@@ -52,7 +52,7 @@ class EmergoInput
 
         elsif cleaned =~ /^H$/i
         @display.display_help()
-        return true
+        return false
 
         else
         @display.display_help()
