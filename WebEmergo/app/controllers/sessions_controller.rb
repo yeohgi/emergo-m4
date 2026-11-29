@@ -16,7 +16,7 @@ class SessionsController < ApplicationController
       redirect_to signin_path, alert: "Password is incorrect"
     else
       session[:user_id] = user.id
-      redirect_to signin_path, notice: "Successfully logged in as #{user.username}"
+      redirect_to home_path, notice: "Successfully logged in as #{user.username}"
     end
 
   end

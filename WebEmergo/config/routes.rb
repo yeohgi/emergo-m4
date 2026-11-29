@@ -9,6 +9,9 @@ Rails.application.routes.draw do
   get "signin", to: "sessions#new"
   post "signin", to: "sessions#create"
 
+  # Home
+  get "home", to: "home#index"
+
   # Sign Out
   delete "signout", to: "sessions#destroy"
 
