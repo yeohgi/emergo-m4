@@ -1,4 +1,8 @@
 class UsersController < ApplicationController
+
+  # Only skip login requirement for user creation
+  skip_before_action :require_login, only: [:new, :create]
+
   before_action :set_user, only: %i[ show edit update destroy ]
 
   # GET /users or /users.json

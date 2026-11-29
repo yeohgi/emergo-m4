@@ -1,0 +1,23 @@
+<h1>Emergo</h1>
+
+<h2>Sign In</h2>
+
+<%= form_with url: signin_path do |form| %>
+
+    <div>
+        <%= form.label :username, "Username:" %>
+        <%= form.text_field :username %>
+    </div>
+
+    <div>
+        <%= form.label :password, "Password:" %>
+        <%= form.password_field :password %>
+    </div>
+
+    <div>
+        <%= form.submit "Sign In" %>
+    </div>
+
+<% end %>
+
+<%= link_to "Don't have an account? Sign up!", signup_path %>
