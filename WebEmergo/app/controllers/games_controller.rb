@@ -39,7 +39,7 @@ class GamesController < ApplicationController
     # If the player accepting the game was invited and the game is in a pending state then change the status of the game to active and save it
     if invited_and_pending?
       @game.status = "active"
-      @game.save_emergo! # Saves the new status and a brand new board because a pending game doesn't have a board saved yet
+      @game.save_emergo! # Saves the new status and creates a new EmergoSession because a pending game doesn't have a EmergoSession saved yet
       redirect_to game_path(@game), notice: "Started game!"
     else
       redirect_to home_path, alert: "The game you accepted is either not yours or not pending"
@@ -50,7 +50,7 @@ class GamesController < ApplicationController
     # If the player declining the game was invited and the game is in a pending state then change the status of the game to declined and save it
     if invited_and_pending?
       @game.status = "declined"
-      @game.save! # Saves just the new status. Since a declined game is never played it doesn't need an Emergo board like in the accepted case above
+      @game.save! # Saves only the new status. Since a declined game is never played it doesn't need an EmergoSession like in the accepted case above
       redirect_to home_path, notice: "Invite declined"
     else
       redirect_to home_path, alert: "The game you declined is either not yours or not pending"
