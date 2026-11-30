@@ -13,7 +13,7 @@ class Game < ApplicationRecord
   end
 
   # Marshal turns any object into a string of bytes and vice versa. Using it we can store the state of a game of Emergo
-  # Load a game of Emergo if one exists. Otherwise, make a new game
+  # Load the saved EmergoSession if there is one. Otherwise, make a new one
   def emergo
     if @emergo == nil
       @emergo = emergo_data ? Marshal.load(emergo_data) : EmergoSession.new
