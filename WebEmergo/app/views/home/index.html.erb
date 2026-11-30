@@ -2,4 +2,14 @@
 <h2>Welcome <%= current_user.username %></h2>
 <p>Home page for Emergo</p>
 
+<%# invite another player by username, sends POST /games to GamesController#create %>
+<h3>Invite a Player</h3>
+<%= form_with url: games_path do |form| %>
+    <div>
+        <%= form.label :username, "Opponent's username:" %>
+        <%= form.text_field :username, required: true %>
+        <%= form.submit "Send Invite" %>
+    </div>
+<% end %>
+
 <%= button_to "Sign Out", signout_path, method: :delete %>
