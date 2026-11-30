@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  black: one
+  white: one
+  status: MyString
+  emergo_data: 
+
+two:
+  black: two
+  white: two
+  status: MyString
+  emergo_data: 

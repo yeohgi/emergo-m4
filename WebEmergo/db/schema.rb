@@ -10,11 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_185641) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_005319) do
+  create_table "games", force: :cascade do |t|
+    t.integer "black_id", null: false
+    t.integer "white_id", null: false
+    t.string "status", default: "pending", null: false
+    t.binary "emergo_data"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["black_id"], name: "index_games_on_black_id"
+    t.index ["white_id"], name: "index_games_on_white_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "username"
     t.string "password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "games", "users", column: "black_id"
+  add_foreign_key "games", "users", column: "white_id"
 end
