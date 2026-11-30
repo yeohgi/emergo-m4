@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_005319) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_022232) do
   create_table "games", force: :cascade do |t|
     t.integer "black_id", null: false
     t.integer "white_id", null: false
@@ -18,7 +18,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_005319) do
     t.binary "emergo_data"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "inviter_id", null: false
     t.index ["black_id"], name: "index_games_on_black_id"
+    t.index ["inviter_id"], name: "index_games_on_inviter_id"
     t.index ["white_id"], name: "index_games_on_white_id"
   end
 
@@ -30,5 +32,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_005319) do
   end
 
   add_foreign_key "games", "users", column: "black_id"
+  add_foreign_key "games", "users", column: "inviter_id"
   add_foreign_key "games", "users", column: "white_id"
 end

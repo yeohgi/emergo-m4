@@ -3,8 +3,14 @@ class Game < ApplicationRecord
   # Declares 'white' and 'black' users (for example the ones used in color_for(user))
   belongs_to :black, class_name: "User"
   belongs_to :white, class_name: "User"
+  belongs_to :inviter, class_name: "User"
 
   validate :different_players
+
+  # The invitee is the opponent of the inviter
+  def invitee
+    opponent_for(inviter)
+  end
 
   # Marshal turns any object into a string of bytes and vice versa. Using it we can store the state of a game of Emergo
   # Load a game of Emergo if one exists. Otherwise, make a new game
@@ -27,6 +33,11 @@ class Game < ApplicationRecord
     elsif user == black
       :BLACK
     end
+  end
+
+  # Takes a user and uses white and black variables to get their opponent for the game
+  def opponent_for(user)
+    user == white ? black : white
   end
 
   private

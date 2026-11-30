@@ -1,5 +1,35 @@
 <h1>Home</h1>
-<h2>Welcome <%= current_user.username %></h2>
-<p>Home page for Emergo</p>
+
+<p>Welcome <%= current_user.username %>! Start a new game by challenging another user, or play your active ones.</p>
+
+<%= button_to "Challenge a Player", new_game_path, method: :get %>
+
+<h2>Challenges Received</h2>
+<% @incoming.each do |game| %>
+    <p>
+        <%= game.inviter.username %> challenged you! You play as <%= game.color_for(current_user) %>
+        <%= button_to "Accept", accept_game_path(game), method: :patch %>
+        <%= button_to "Decline", decline_game_path(game), method: :patch %>
+    </p>
+<% end %>
+<% if @incoming.empty? %>
+    <p>No pending challenges recieved.</p>
+<% end %>
+
+<h2>Challenges Sent</h2>
+<% @outgoing.each do |game| %>
+    <p><%= game.invitee.username %></p>
+<% end %>
+<% if @outgoing.empty? %>
+    <p>No pending challenges sent.</p>
+<% end %>
+
+<h2>Active Games</h2>
+<% @active.each do |game| %>
+    <p><%= link_to game.opponent_for(current_user).username, game_path(game) %></p>
+<% end %>
+<% if @active.empty? %>
+    <p>No active games.</p>
+<% end %>
 
 <%= button_to "Sign Out", signout_path, method: :delete %>

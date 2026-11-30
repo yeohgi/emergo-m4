@@ -1,0 +1,17 @@
+<h1>Challenge a Player</h1>
+
+<%= form_with url: games_path do |form| %>
+    <div>
+        <%= form.label :username, "Opponent's username:" %>
+        <%= form.text_field :username %>
+    </div>
+
+    <div>
+        <%= form.label :color, "Play as:" %>
+        <%= form.select :color, [["Random", "random"], ["White (moves first)", "white"], ["Black", "black"]] %>
+    </div>
+
+    <%= form.submit "Send Invite" %>
+<% end %>
+
+<%= link_to "Back", home_path %>
