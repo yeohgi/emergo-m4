@@ -7,4 +7,8 @@ class User < ApplicationRecord
   # always search for username as lowercase, allows us to simplify queries
   normalizes :username, with: ->(name) { name.strip.downcase }
 
+  # all of the users games, no matter what color they are assigned
+  def games
+    Game.where(black: self).or(Game.where(white: self))
+  end
 end
