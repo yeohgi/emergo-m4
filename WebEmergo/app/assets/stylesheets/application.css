@@ -49,6 +49,7 @@
   background: #fafafa;
 }
 .game-status p { margin: 4px 0; }
+.game-status .capture-notice { color: #c0392b; }
 
 /* Checkers in hand: a circle in the player's colour with the count inside */
 .hand-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
@@ -81,7 +82,9 @@
 /* Colors for types of cells */
 .board td.playable          { background: #fffcde; }
 .board td.unplayable        { background: #4f4e45; }
-.board td.chain_capture     { outline: 3px solid rgb(21, 212, 0); outline-offset: -3px; }
+.board td.must_capture      { background: #a8e6a1; }
+.board td.capture_target    { background: #f5a3a3; }
+.board td.chain_capture    { outline: 3px solid rgb(21, 212, 0); outline-offset: -3px; }
 
 /* Invisible button that fills the cell */
 .cell-btn { width: 100%; height: 48px; border: none; background: transparent; cursor: pointer; }
