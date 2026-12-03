@@ -1,19 +1,47 @@
 <%# Subscribes to the broadcasts_refreshes from game.rb so the page will reload automatically when opponents take their turn (the game changes / gets saved) %>
 <%= turbo_stream_from @game %>
 
-<h1><%= @game.inviter.username %> Vs <%= @game.invitee.username %></h1>
 
-<h2>Assigned Color: <%= @current_user_color %></h2>
-<h2>Phase: <%= @state.current_phase %></h2>
-<h2>Current Color: <%= @state.current_color %></h2>
+<div class="game-header">
+  <h1>Emergo Game</h1>
+  <h2>Players</h2>
+  <h3><%= @game.inviter.username %> Vs <%= @game.invitee.username %></h3>
+</div>
+
+<% opponent_color = opposite_color(@current_user_color) %>
+<% turn_color = @state.current_color %>
 
 <% rows, cols = @state.board_size %>
 
+<%# Board on the left, stats box on the right %>
+<br>
+<hr>
+<br>
+<div class="game-layout">
+
 <table class="board">
+
+    <%# Column axis: a "Column" title above the numbered column labels %>
+    <thead>
+        <tr>
+            <th class="axis corner" colspan="2" rowspan="2"></th>
+            <th class="axis axis-title" colspan="<%= cols %>">Column</th>
+        </tr>
+        <tr class="axis col-num">
+            <% cols.times do |c| %>
+                <th class="axis"><%= c %></th>
+            <% end %>
+        </tr>
+    </thead>
 
     <%# Loop over rows and cols %>
     <% rows.times do |r| %>
         <tr>
+        <%# Row axis: a "Row" title down the side (first row only), then the numbered row label %>
+        <% if r == 0 %>
+            <th class="axis axis-title row-title" rowspan="<%= rows %>">Row</th>
+        <% end %>
+        <th class="axis row-num"><%= r %></th>
         <% cols.times do |c| coord = Coordinate.new(r, c) %>
 
         <%# Determine what class the cell is, playable, unplayable, or chain in order to display it properly%>
@@ -65,3 +93,26 @@
         </tr>
     <% end %>
 </table>
+
+<div class="game-status">
+    <p>Your assigned colour is: <strong><%= color_name(@current_user_color) %></strong>
+       <br>Your opponent is: <strong><%= username_for_color(@game, opponent_color) %></strong></p>
+    <p>Current turn: <strong><%= color_name(turn_color) %> - <%= username_for_color(@game, turn_color) %></strong>
+       <%= "(you)" if turn_color == @current_user_color %></p>
+       <br>
+    <%# Checkers in hand: a circle in the player's colour with the count inside %>
+    <div class="hand-row">
+        <span class="hand-checker <%= @current_user_color.to_s.downcase %>"><%= checkers_in_hand_for(@state, @current_user_color) %></span>
+        <span>Your checkers in hand</span>
+    </div>
+    <div class="hand-row">
+        <span class="hand-checker <%= opponent_color.to_s.downcase %>"><%= checkers_in_hand_for(@state, opponent_color) %></span>
+        <span>Opponent's checkers in hand</span>
+    </div>
+    <p class="phase">Phase: <%= @state.current_phase %></p>
+</div>
+
+</div>
+<br>
+<%= link_to "Go Back Home", home_path, class: "back-btn" %>
+

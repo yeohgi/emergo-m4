@@ -4,6 +4,26 @@ module GamesHelper
     (coord.row + coord.col).even?
   end
 
+  # Turns a color symbol (:WHITE / :BLACK) into a display name
+  def color_name(color)
+    color.to_s.capitalize
+  end
+
+  # The opposite color of the one given
+  def opposite_color(color)
+    color == :WHITE ? :BLACK : :WHITE
+  end
+
+  # Username of the player who has the given color in the game
+  def username_for_color(game, color)
+    color == :WHITE ? game.white.username : game.black.username
+  end
+
+  # How many checkers the player of the given color still has in hand
+  def checkers_in_hand_for(state, color)
+    color == :WHITE ? state.white_checkers_in_hand : state.black_checkers_in_hand
+  end
+
   # Creates a label for a cell given the state and the coordinate of the cell
   def cell_label(state, coord)
     owner = state.cell_owner_at(coord)
