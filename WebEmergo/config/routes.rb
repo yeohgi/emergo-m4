@@ -7,6 +7,11 @@ Rails.application.routes.draw do
   post "games", to: "games#create", as: :games
   get "games/:id", to: "games#show", as: :game
 
+  # Game Actions
+  patch "games/:id/place", to: "games#place", as: :place_game
+  patch "games/:id/move", to: "games#move", as: :move_game
+  patch "games/:id/capture", to: "games#capture", as: :capture_game
+
   # Invites
   patch "games/:id/accept", to: "games#accept", as: :accept_game
   patch "games/:id/decline", to: "games#decline", as: :decline_game

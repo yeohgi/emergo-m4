@@ -1,2 +1,67 @@
+<%# Subscribes to the broadcasts_refreshes from game.rb so the page will reload automatically when opponents take their turn (the game changes / gets saved) %>
+<%= turbo_stream_from @game %>
+
 <h1><%= @game.inviter.username %> Vs <%= @game.invitee.username %></h1>
-<p>This screen is a work in progress!</p>
+
+<h2>Assigned Color: <%= @current_user_color %></h2>
+<h2>Phase: <%= @state.current_phase %></h2>
+<h2>Current Color: <%= @state.current_color %></h2>
+
+<% rows, cols = @state.board_size %>
+
+<table class="board">
+
+    <%# Loop over rows and cols %>
+    <% rows.times do |r| %>
+        <tr>
+        <% cols.times do |c| coord = Coordinate.new(r, c) %>
+
+        <%# Determine what class the cell is, playable, unplayable, or chain in order to display it properly%>
+        <td class="<%= cell_playable?(coord) ? 'playable' : 'unplayable' %>
+                   <%= 'chain_capture' if @state.chain_capture_cell&.then { |cc| cc.row == r && cc.col == c } %>">
+
+            <% owner = @state.cell_owner_at(coord) %>
+            <% phase = @state.current_phase %>
+
+            <%# Next we need to determine what kind of action the user can make with each cell %>
+
+            <%# If the cell is not playable then do nothing %>
+            <% if !cell_playable?(coord) %>
+                <%# unplayable: nothing %>
+
+            <%# If the phase is PLACE and a cell has no owner than the user can place a checker on it %>
+            <% elsif phase == :PLACE && owner.nil? %>
+                <%= button_to "", 
+                    place_game_path(@game), method: :patch,
+                    params: { row: r, col: c }, class: "cell-btn" %>
+
+            <%# If the user has selected one of their own stacks then they can move it to empty cells %>
+            <% elsif @starting_stack && phase == :MOVE && owner.nil? %>
+                <%= button_to "", 
+                    move_game_path(@game), method: :patch,
+                    params: { starting_stack_row: @starting_stack.row, starting_stack_col: @starting_stack.col, 
+                        to_row: r, to_col: c },
+                    class: "cell-btn" %>
+
+            <%# If the user has selected one of their own stacks than they can attempt to capture opponents stacks %>
+            <% elsif @starting_stack && phase == :CAPTURE && owner && owner != @current_user_color %>
+                <%= button_to cell_label(@state, coord), 
+                    capture_game_path(@game), method: :patch,
+                    params: { starting_stack_row: @starting_stack.row, starting_stack_col: @starting_stack.col, 
+                        capturee_row: r, capturee_col: c },
+                    class: "cell-btn" %>
+
+            <%# The user can select one of their own stacks to start a move or capture %>
+            <% elsif owner == @current_user_color && phase != :PLACE %>
+                <%= link_to cell_label(@state, coord),
+                    game_path(@game, starting_stack_row: r, starting_stack_col: c), class: "cell-link" %>
+
+            <% else %>
+                <%= cell_label(@state, coord) %>
+            <% end %>
+
+        </td>
+        <% end %>
+        </tr>
+    <% end %>
+</table>

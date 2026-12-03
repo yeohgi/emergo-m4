@@ -1,7 +1,7 @@
 class GamesController < ApplicationController
 
-  # Before every show, accept, and decline action, do set_game
-  before_action :set_game, only: [:show, :accept, :decline]
+  # Before all of the actions below, do set_game
+  before_action :set_game, only: [:show, :accept, :decline, :place, :move, :capture]
 
   def new
   end
@@ -58,7 +58,69 @@ class GamesController < ApplicationController
   end
 
   def show
-    # To be done still...
+    # If the game is not active, meaning the game has not been accepted, then go back home
+    return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
+    
+    # Get the state of the game and the users assigned color in order to display them
+    @state = @game.emergo.game_state
+    @current_user_color = @game.color_for(current_user)
+
+    # If the user is starting a move or capture action then read the initial stack as the starting_stack
+    # At this point we do not know if they will be starting a move action (from_coord) or capture action (capturer_coord) 
+    # so I made a name that encapsulates both
+    if params[:starting_stack_row]
+      @starting_stack = Coordinate.new(params[:starting_stack_row].to_i, params[:starting_stack_col].to_i)
+    end
+  end
+
+  def place
+    # If the game is not active, meaning the game has not been accepted, then go back home
+    return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
+
+    # Request to place a checker
+    coord  = Coordinate.new(params[:row].to_i, params[:col].to_i)
+    result = @game.emergo.place_checker(coord, @game.color_for(current_user))
+
+    # If successful, save the game
+    if result.success?
+      @game.save_emergo! 
+    end
+
+    redirect_to game_path(@game), (result.success? ? :notice : :alert) => result.message
+  end
+
+  def move
+    # If the game is not active, meaning the game has not been accepted, then go back home
+    return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
+
+    # Request to move a stack
+    starting_stack_coord  = Coordinate.new(params[:starting_stack_row].to_i, params[:starting_stack_col].to_i)
+    to_coord  = Coordinate.new(params[:to_row].to_i, params[:to_col].to_i)
+    result = @game.emergo.move_stack(starting_stack_coord, to_coord, @game.color_for(current_user))
+
+    # If successful, save the game
+    if result.success?
+      @game.save_emergo! 
+    end
+
+    redirect_to game_path(@game), (result.success? ? :notice : :alert) => result.message
+  end
+
+  def capture
+    # If the game is not active, meaning the game has not been accepted, then go back home
+    return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
+
+    # Request to capture a stack
+    starting_stack_coord  = Coordinate.new(params[:starting_stack_row].to_i, params[:starting_stack_col].to_i)
+    capturee_coord  = Coordinate.new(params[:capturee_row].to_i, params[:capturee_col].to_i)
+    result = @game.emergo.capture_stack(starting_stack_coord, capturee_coord, @game.color_for(current_user))
+
+    # If successful, save the game
+    if result.success?
+      @game.save_emergo! 
+    end
+
+    redirect_to game_path(@game), (result.success? ? :notice : :alert) => result.message
   end
 
   private
