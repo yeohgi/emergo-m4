@@ -2,7 +2,7 @@
 
 ## Where on the internet your system is deployed
 
-http://cis3260.socs.uoguelph.ca:36015/
+TBD
 
 ## Which final M3 design you built on top of: yours or the one you implemented
 
