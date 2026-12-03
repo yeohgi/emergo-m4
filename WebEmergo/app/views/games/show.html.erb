@@ -13,10 +13,16 @@
 
 <% rows, cols = @state.board_size %>
 
-<%# Board on the left, stats box on the right %>
 <br>
 <hr>
-<br>
+
+<%# Flash messages (errors)#%>
+<% content_for :custom_flash, true %>
+<div class="game-flash">
+    <p class="flash-alert"><%= alert %></p>
+    <p class="flash-notice"><%= notice %></p>
+</div>
+
 <div class="game-layout">
 
 <table class="board">

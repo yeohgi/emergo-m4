@@ -23,6 +23,12 @@
 
 .game-header { text-align: center; }
 
+/* Flash messages on the game page: centered between the divider and the board */
+.game-flash { text-align: center; }
+.game-flash p { margin: 8px 0; }
+.game-flash .flash-alert { color: red; }
+.game-flash .flash-notice { color: green; }
+
 /* Row and column labels around the board */
 .board th.axis {
   width: 48px;
@@ -78,6 +84,14 @@
   color: inherit;
 }
 .back-btn:hover { background: rgba(0,0,0,.08); }
+
+/* Home page layout */
+.home-header { display: flex; justify-content: space-between; align-items: center; }
+.home-columns { display: flex; gap: 48px; flex-wrap: wrap; }
+.home-section { margin: 16px 0; }
+.home-section ul { padding-left: 20px; }
+.home-section li { margin: 8px 0; }
+.inline-form { display: inline; }
 
 /* Colors for types of cells */
 .board td.playable          { background: #fffcde; }

@@ -24,8 +24,11 @@
   </head>
 
   <body>
-    <p style="color: red"><%= alert %></p>
-    <p style="color: green"><%= notice %></p>
+    <%# Pages that place the flash messages themselves (e.g. the game page) set content_for :custom_flash %>
+    <% unless content_for?(:custom_flash) %>
+      <p style="color: red"><%= alert %></p>
+      <p style="color: green"><%= notice %></p>
+    <% end %>
     <%= yield %>
   </body>
 </html>
