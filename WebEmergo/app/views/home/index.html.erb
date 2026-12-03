@@ -1,3 +1,6 @@
+<%# Subscribes to the broadcasts_refreshes from user.rb so the page will reload automatically when it changes %>
+<%= turbo_stream_from current_user %>
+
 <h1>Home</h1>
 
 <p>Welcome <%= current_user.username %>! Start a new game by challenging another user, or play your active ones.</p>

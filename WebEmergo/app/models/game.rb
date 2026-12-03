@@ -1,8 +1,13 @@
 class Game < ApplicationRecord
 
+  # Any listening page will reload automatically when the game changes
+  broadcasts_refreshes
+
   # Declares 'white' and 'black' users (for example the ones used in color_for(user))
-  belongs_to :black, class_name: "User"
-  belongs_to :white, class_name: "User"
+  # Added touch: true here, whenever the game is saved touch makes it so that both players updated_at will be updated.
+  # What this does is trigger the broadcasts_refreshes in user.rb, which will refresh the home page because it listens with <%= turbo_stream_from current_user %>.
+  belongs_to :black, class_name: "User", touch: true
+  belongs_to :white, class_name: "User", touch: true
   belongs_to :inviter, class_name: "User"
 
   validate :different_players
