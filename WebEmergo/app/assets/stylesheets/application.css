@@ -12,7 +12,6 @@
 /* Outline for the game board */
 .board {
   border-collapse: collapse;
-  border: 2px solid #000000;
 }
 
 /* Size of a single board cell, no padding to fill whole cell */
@@ -22,10 +21,84 @@
   padding: 0; 
 }
 
+.game-header { text-align: center; }
+
+/* Flash messages on the game page: centered between the divider and the board */
+.game-flash { text-align: center; }
+.game-flash p { margin: 8px 0; }
+.game-flash .flash-alert { color: red; }
+.game-flash .flash-notice { color: green; }
+
+/* Row and column labels around the board */
+.board th.axis {
+  width: 48px;
+  height: 32px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #555;
+  text-align: center;
+}
+.board th.row-num { font-size: 22px; }
+.board tr.col-num th.axis { font-size: 22px; }
+.board th.axis-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.board th.row-title { writing-mode: vertical-rl; transform: rotate(180deg); width: 24px; }
+
+/* Status block above the board */
+.game-layout { display: flex; align-items: flex-start; gap: 24px; }
+.game-status {
+  min-width: 240px;
+  max-width: 320px;
+  padding: 12px 16px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  background: #fafafa;
+}
+.game-status p { margin: 4px 0; }
+.game-status .capture-notice { color: #c0392b; }
+
+/* Checkers in hand: a circle in the player's colour with the count inside */
+.hand-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.hand-checker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  font-weight: bold;
+}
+.hand-checker.white { background: #ffffff; color: #000000; }
+.hand-checker.black { background: #000000; color: #ffffff; }
+.game-status .phase { font-size: 0.9em; color: #555; }
+
+/* Back to home link */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+.back-btn:hover { background: rgba(0,0,0,.08); }
+
+/* Home page layout */
+.home-header { display: flex; justify-content: space-between; align-items: center; }
+.home-columns { display: flex; gap: 48px; flex-wrap: wrap; }
+.home-section { margin: 16px 0; }
+.home-section ul { padding-left: 20px; }
+.home-section li { margin: 8px 0; }
+.inline-form { display: inline; }
+
 /* Colors for types of cells */
 .board td.playable          { background: #fffcde; }
 .board td.unplayable        { background: #4f4e45; }
-.board td.chain_capture     { outline: 3px solid rgb(21, 212, 0); outline-offset: -3px; }
+.board td.must_capture      { background: #a8e6a1; }
+.board td.capture_target    { background: #f5a3a3; }
+.board td.chain_capture    { outline: 3px solid rgb(21, 212, 0); outline-offset: -3px; }
 
 /* Invisible button that fills the cell */
 .cell-btn { width: 100%; height: 48px; border: none; background: transparent; cursor: pointer; }

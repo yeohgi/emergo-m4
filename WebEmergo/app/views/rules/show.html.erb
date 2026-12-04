@@ -1,0 +1,53 @@
+<h1>Rules of Emergo</h1>
+
+<h2>Board and objective</h2>
+<p>Two players, White and Black, play on the light squares of a 9-by-9 board.
+Each player starts with 12 checkers in hand. White plays first. Capture all of
+an opponent's stacks after they have placed their remaining checkers to win.</p>
+
+<h2>Reading the board</h2>
+<p>Rows and columns are numbered 0 through 8. The top checker determines who owns
+and can move a stack. A label such as <strong>W3/1</strong> means White owns a stack
+of three checkers, including one captured Black checker. <strong>B3/1</strong>
+means Black owns a three-checker stack containing one captured White checker.</p>
+
+<h2>Placing checkers</h2>
+<ul>
+  <li>Players alternate placing one checker on an empty playable square.</li>
+  <li>White cannot use the centre square (row 4, column 4) for the first placement.</li>
+  <li>You cannot place a checker where it would give the opponent a capture unless
+      the opponent already has a capture available.</li>
+  <li>If the opponent has no checkers left in hand and you have more than one,
+      place all your remaining checkers together as a single stack, the shadowpiece.</li>
+  <li>A compulsory capture takes priority over placing another checker.</li>
+</ul>
+
+<h2>Moving stacks</h2>
+<p>Once you have no checkers left in hand, and no capture is available, move one
+of your stacks diagonally to an adjacent empty playable square. The whole stack
+moves together. Select your stack, then select its destination.</p>
+
+<h2>Capturing and chain captures</h2>
+<ul>
+  <li>Capturing is mandatory whenever it is available, including during placement.</li>
+  <li>Select your stack and then the adjacent opposing stack to jump over it.
+      The square immediately beyond the opposing stack must be empty.</li>
+  <li>Only the opposing stack's top checker is captured. It goes underneath your
+      moving stack as a prisoner; any remaining opposing checkers stay in place.</li>
+  <li>If removing the top checker reveals a checker of the other colour, that
+      colour now owns the remaining stack.</li>
+  <li>If the same moving stack can capture again, continue with that stack.
+      A chain cannot immediately jump back over the stack it just captured.</li>
+</ul>
+<p>The game shows the current turn and phase beside the board. During a capture
+phase, green squares identify available capturing stacks for the player whose
+turn it is. After selecting a stack, red squares identify possible targets.
+The game validates the selected action and displays any rejection message.</p>
+
+<h2>Winning and drawing</h2>
+<p>You win when the opponent has no stacks on the board and no checkers left in
+hand. If the player whose turn it is has no checkers left to place and no legal
+move or capture, the game is a draw. The final result appears beside the board,
+and the finished board remains visible.</p>
+
+<p><%= link_to "Back", @back_path %></p>

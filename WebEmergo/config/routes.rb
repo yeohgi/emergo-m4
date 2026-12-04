@@ -7,6 +7,9 @@ Rails.application.routes.draw do
   post "games", to: "games#create", as: :games
   get "games/:id", to: "games#show", as: :game
 
+  # Rules page
+  get "rules", to: "rules#show", as: :rules
+
   # Game Actions
   patch "games/:id/place", to: "games#place", as: :place_game
   patch "games/:id/move", to: "games#move", as: :move_game
