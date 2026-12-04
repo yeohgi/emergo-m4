@@ -128,11 +128,10 @@
     </div>
     <p class="phase">Phase: <%= @state.current_phase %></p>
     <% if !finished_game?(@state) && @state.current_phase == :CAPTURE %>
-        <p class="capture-notice"><strong><%= color_name(turn_color) %> (<%= username_for_color(@game, turn_color) %>) must capture</strong>
+        <p class="capture-notice"><strong><%= color_name(turn_color) %> (<%= username_for_color(@game, turn_color) %>) must capture</strong></p>
     <% end %>
 </div>
 
 </div>
 <br>
 <%= link_to "Go Back Home", home_path, class: "back-btn" %>
-
