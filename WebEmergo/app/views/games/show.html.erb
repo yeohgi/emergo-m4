@@ -1,6 +1,8 @@
 <%# Subscribes to the broadcasts_refreshes from game.rb so the page will reload automatically when opponents take their turn (the game changes / gets saved) %>
 <%= turbo_stream_from @game %>
 
+<%# The rules page has a Back link that returns here %>
+<%= link_to "? Rules", rules_path, class: "back-btn" %>
 
 <div class="game-header">
   <h1>Emergo Game</h1>
