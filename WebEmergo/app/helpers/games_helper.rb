@@ -61,6 +61,21 @@ module GamesHelper
     color == :WHITE ? state.white_checkers_in_hand : state.black_checkers_in_hand
   end
 
+  def finished_game?(state)
+    [:WHITE_WINS, :BLACK_WINS, :DRAW].include?(state.game_result)
+  end
+
+  def game_result_text(game, state)
+    case state.game_result
+    when :WHITE_WINS
+      "White (#{username_for_color(game, :WHITE)}) wins."
+    when :BLACK_WINS
+      "Black (#{username_for_color(game, :BLACK)}) wins."
+    when :DRAW
+      "The game is a draw."
+    end
+  end
+
   # Creates a label for a cell given the state and the coordinate of the cell
   def cell_label(state, coord)
     owner = state.cell_owner_at(coord)

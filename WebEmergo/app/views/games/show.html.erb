@@ -54,9 +54,9 @@
 
         <%# Determine what class the cell is, playable, unplayable, or chain in order to display it properly%>
         <td class="<%= cell_playable?(coord) ? 'playable' : 'unplayable' %>
-                   <%= 'must_capture' if must_capture_cell?(@state, @current_user_color, coord) %>
-                   <%= 'capture_target' if capture_target_cell?(@state, @current_user_color, @starting_stack, coord) %>
-                   <%= 'chain_capture' if @state.chain_capture_cell&.then { |cc| cc.row == r && cc.col == c } %>">
+                   <%= 'must_capture' if !finished_game?(@state) && must_capture_cell?(@state, @current_user_color, coord) %>
+                   <%= 'capture_target' if !finished_game?(@state) && capture_target_cell?(@state, @current_user_color, @starting_stack, coord) %>
+                   <%= 'chain_capture' if !finished_game?(@state) && @state.chain_capture_cell&.then { |cc| cc.row == r && cc.col == c } %>">
 
             <% owner = @state.cell_owner_at(coord) %>
             <% phase = @state.current_phase %>
@@ -66,6 +66,9 @@
             <%# If the cell is not playable then do nothing %>
             <% if !cell_playable?(coord) %>
                 <%# unplayable: nothing %>
+
+            <% elsif finished_game?(@state) %>
+                <%= cell_label(@state, coord) %>
 
             <%# If the phase is PLACE and a cell has no owner than the user can place a checker on it %>
             <% elsif phase == :PLACE && owner.nil? %>
@@ -107,8 +110,12 @@
 <div class="game-status">
     <p>Your assigned colour is: <strong><%= color_name(@current_user_color) %></strong>
        <br>Your opponent is: <strong><%= username_for_color(@game, opponent_color) %></strong></p>
-    <p>Current turn: <strong><%= color_name(turn_color) %> - <%= username_for_color(@game, turn_color) %></strong>
-       <%= "(you)" if turn_color == @current_user_color %></p>
+    <% if finished_game?(@state) %>
+        <p class="game-result" role="status"><strong>Game over: <%= game_result_text(@game, @state) %></strong></p>
+    <% else %>
+        <p>Current turn: <strong><%= color_name(turn_color) %> - <%= username_for_color(@game, turn_color) %></strong>
+           <%= "(you)" if turn_color == @current_user_color %></p>
+    <% end %>
        <br>
     <%# Checkers in hand: a circle in the player's colour with the count inside %>
     <div class="hand-row">
@@ -120,7 +127,7 @@
         <span>Opponent's checkers in hand</span>
     </div>
     <p class="phase">Phase: <%= @state.current_phase %></p>
-    <% if @state.current_phase == :CAPTURE %>
+    <% if !finished_game?(@state) && @state.current_phase == :CAPTURE %>
         <p class="capture-notice"><strong><%= color_name(turn_color) %> (<%= username_for_color(@game, turn_color) %>) must capture</strong>
     <% end %>
 </div>
