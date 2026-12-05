@@ -61,19 +61,22 @@ module GamesHelper
     color == :WHITE ? state.white_checkers_in_hand : state.black_checkers_in_hand
   end
 
-  # Creates a label for a cell given the state and the coordinate of the cell
-  def cell_label(state, coord)
+  # Draws the top checker of the stack on a cell, in the owner's colour. The top number is how many
+  # checkers in the stack belong to the owner, the bottom number is how many belong to the opponent.
+  # Returns an empty string if the cell has no stack.
+  def cell_checker(state, coord)
     owner = state.cell_owner_at(coord)
     return "" if owner.nil?
 
-    # Extract white and black heights
     white_height, black_height = state.white_height_at(coord), state.black_height_at(coord)
+    owner_count, opponent_count = owner == :WHITE ? [white_height, black_height] : [black_height, white_height]
 
-    # Create the label based on the color of the owner
-    if owner == :WHITE 
-      return "W#{white_height + black_height}/#{black_height}"
-    else
-      return "B#{white_height + black_height}/#{white_height}"
+    opponent = opposite_color(owner)
+
+    # Each number sits on a chip in the colour of the side it counts
+    content_tag(:span, class: "board-checker #{owner.to_s.downcase}") do
+      content_tag(:span, owner_count, class: "count-chip #{owner.to_s.downcase}") +
+        content_tag(:span, opponent_count, class: "count-chip #{opponent.to_s.downcase}")
     end
   end
 end

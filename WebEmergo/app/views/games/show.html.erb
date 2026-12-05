@@ -83,19 +83,21 @@
 
             <%# If the user has selected one of their own stacks than they can attempt to capture opponents stacks %>
             <% elsif @starting_stack && phase == :CAPTURE && owner && owner != @current_user_color %>
-                <%= button_to cell_label(@state, coord), 
-                    capture_game_path(@game), method: :patch,
-                    params: { starting_stack_row: @starting_stack.row, starting_stack_col: @starting_stack.col, 
+                <%= button_to capture_game_path(@game), method: :patch,
+                    params: { starting_stack_row: @starting_stack.row, starting_stack_col: @starting_stack.col,
                         capturee_row: r, capturee_col: c },
-                    class: "cell-btn" %>
+                    class: "cell-btn" do %>
+                    <%= cell_checker(@state, coord) %>
+                <% end %>
 
             <%# The user can select one of their own stacks to start a move or capture %>
             <% elsif owner == @current_user_color && phase != :PLACE %>
-                <%= link_to cell_label(@state, coord),
-                    game_path(@game, starting_stack_row: r, starting_stack_col: c), class: "cell-link" %>
+                <%= link_to game_path(@game, starting_stack_row: r, starting_stack_col: c), class: "cell-link" do %>
+                    <%= cell_checker(@state, coord) %>
+                <% end %>
 
             <% else %>
-                <%= cell_label(@state, coord) %>
+                <%= cell_checker(@state, coord) %>
             <% end %>
 
         </td>
