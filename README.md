@@ -1,18 +1,19 @@
 # Emergo M4
 
-## Course server
+## Where on the internet your system is deployed
 
-Planned address: `http://cis3260.socs.uoguelph.ca:36010/`.
-The group port is 36010. We haven't verified the server setup yet.
+TBD
 
-## M3 design and code
+## Which final M3 design you built on top of: yours or the one you implemented
 
-We built on our M3 design using the code from our implementation team.
+It is built based on our M3 design.
 
-## Game logic
+## Where in the Rails project the Application Model (game logic) code is located
 
-The game logic is in `WebEmergo/app/models`.
+It is located at `/WebEmergo/app/models`.
 
-## Running the app
+## How the Application Model code was produced
 
-See [WebEmergo/README.md](WebEmergo/README.md) for setup and startup commands.
+- [ ] Your code
+- [x] Your implementation team's code
+- [ ] AI-generated code
