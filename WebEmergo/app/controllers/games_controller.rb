@@ -58,8 +58,8 @@ class GamesController < ApplicationController
   end
 
   def show
-    # If the game is not active, meaning the game has not been accepted, then go back home
-    return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
+    # If the game is not active or finished, meaning the game has not been accepted, then go back home
+    return redirect_to home_path, alert: "The game has not started yet" unless ["active", "finished"].include?(@game.status)
     
     # Get the state of the game and the users assigned color in order to display them
     @state = @game.emergo.game_state
@@ -74,6 +74,8 @@ class GamesController < ApplicationController
   end
 
   def place
+    # If the game is finished then reject the action and tell the user
+    return redirect_to game_path(@game), alert: "This game is over" if @game.status == "finished"
     # If the game is not active, meaning the game has not been accepted, then go back home
     return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
 
@@ -90,6 +92,8 @@ class GamesController < ApplicationController
   end
 
   def move
+    # If the game is finished then reject the action and tell the user
+    return redirect_to game_path(@game), alert: "This game is over" if @game.status == "finished"
     # If the game is not active, meaning the game has not been accepted, then go back home
     return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
 
@@ -107,6 +111,8 @@ class GamesController < ApplicationController
   end
 
   def capture
+    # If the game is finished then reject the action and tell the user
+    return redirect_to game_path(@game), alert: "This game is over" if @game.status == "finished"
     # If the game is not active, meaning the game has not been accepted, then go back home
     return redirect_to home_path, alert: "The game has not started yet" unless @game.status == "active"
 
