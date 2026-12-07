@@ -56,7 +56,8 @@
         <td class="<%= cell_playable?(coord) ? 'playable' : 'unplayable' %>
                    <%= 'must_capture' if !finished_game?(@state) && must_capture_cell?(@state, @current_user_color, coord) %>
                    <%= 'capture_target' if !finished_game?(@state) && capture_target_cell?(@state, @current_user_color, @starting_stack, coord) %>
-                   <%= 'chain_capture' if !finished_game?(@state) && @state.chain_capture_cell&.then { |cc| cc.row == r && cc.col == c } %>">
+                   <%= 'chain_capture' if !finished_game?(@state) && @state.chain_capture_cell&.then { |cc| cc.row == r && cc.col == c } %>
+                   <%= 'selected' if !finished_game?(@state) && @starting_stack && @starting_stack.row == r && @starting_stack.col == c %>">
 
             <% owner = @state.cell_owner_at(coord) %>
             <% phase = @state.current_phase %>

@@ -99,6 +99,7 @@
 /* Colors for types of cells */
 .board td.playable          { background: #fffcde; }
 .board td.unplayable        { background: #4f4e45; }
+.board td.selected          { background: #9cc9f5; }
 .board td.must_capture      { background: #a8e6a1; }
 .board td.capture_target    { background: #f5a3a3; }
 .board td.chain_capture    { outline: 3px solid rgb(21, 212, 0); outline-offset: -3px; }
@@ -134,10 +135,10 @@
 .count-chip.white { background: #ffffff; color: #000000; }
 .count-chip.black { background: #000000; color: #ffffff; }
 
-.cell-link { display: block; width: 100%; height: 100%; }
+.cell-link { display: block; width: 100%; height: 100%; text-decoration: none; }
 
 /* Invisible button that fills the cell */
-.cell-btn { width: 100%; height: var(--cell); border: none; background: transparent; cursor: pointer; }
+.cell-btn { display: block; width: 100%; height: var(--cell); border: none; background: transparent; cursor: pointer; }
 
 /* Darken clickable cell on hover */
 .cell-btn:hover { background: rgba(0,0,0,.3); }
