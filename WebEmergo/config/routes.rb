@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
 
-  resources :users
+  resources :users, only: [:index, :show, :create]
 
   # Games
   get "games/new", to: "games#new", as: :new_game
@@ -18,9 +18,6 @@ Rails.application.routes.draw do
   # Invites
   patch "games/:id/accept", to: "games#accept", as: :accept_game
   patch "games/:id/decline", to: "games#decline", as: :decline_game
-
-  # Hello World (lol)
-  get "hello/index"
 
   # Sign Up
   get "signup", to: "users#new"
