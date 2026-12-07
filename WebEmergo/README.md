@@ -35,15 +35,8 @@ RAILS_ENV=test bin/rails db:prepare
 bin/rails test
 ```
 
-The display and game-engine tests can also run independently of Rails:
-
-```bash
-ruby test/helpers/game_result_display_test.rb
-ruby test/models/emergo_session_test.rb
-```
-
-These isolated tests do not replace checking two browsers, authentication,
-database persistence and live updates through the Rails application.
+Also check gameplay, authentication, saved-state persistence and live updates
+using two browser profiles.
 
 ## Course-server startup
 
