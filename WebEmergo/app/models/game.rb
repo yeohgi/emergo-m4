@@ -28,6 +28,9 @@ class Game < ApplicationRecord
 
   # Save a game of emergo using Marshal.dump
   def save_emergo!
+    # If a game is game over, change its status to finished
+    self.status = "finished" if emergo.game_over?
+    # Save the game
     update!(emergo_data: Marshal.dump(emergo))
   end
 

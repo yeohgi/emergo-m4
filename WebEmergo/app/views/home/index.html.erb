@@ -64,3 +64,21 @@
     </section>
 
 </div>
+
+<%# Finished Games last so that they do not clutter the interface as they pile up %>
+<section class="home-section">
+    <h2>Finished Games (<%= @finished.size %>)</h2>
+    <% if @finished.empty? %>
+        <p>No finished games.</p>
+    <% else %>
+        <ul>
+            <% @finished.each do |game| %>
+                <li>
+                    vs <%= game.opponent_for(current_user).username %>
+                    - <%= game_result_text(game, game.emergo.game_state) %>
+                    - <%= link_to "View board", game_path(game) %>
+                </li>
+            <% end %>
+        </ul>
+    <% end %>
+</section>
