@@ -3,7 +3,7 @@ class UsersController < ApplicationController
   # Only skip login requirement for user creation
   skip_before_action :require_login, only: [:new, :create]
 
-  before_action :set_user, only: %i[ show edit update destroy ]
+  before_action :set_user, only: %i[ show ]
 
   # GET /users or /users.json
   def index
@@ -14,13 +14,9 @@ class UsersController < ApplicationController
   def show
   end
 
-  # GET /users/new
+  # GET /signup
   def new
     @user = User.new
-  end
-
-  # GET /users/1/edit
-  def edit
   end
 
   # POST /users or /users.json
@@ -36,29 +32,6 @@ class UsersController < ApplicationController
         format.html { render :new, status: :unprocessable_content }
         format.json { render json: @user.errors, status: :unprocessable_content }
       end
-    end
-  end
-
-  # PATCH/PUT /users/1 or /users/1.json
-  def update
-    respond_to do |format|
-      if @user.update(user_params)
-        format.html { redirect_to @user, notice: "User was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @user }
-      else
-        format.html { render :edit, status: :unprocessable_content }
-        format.json { render json: @user.errors, status: :unprocessable_content }
-      end
-    end
-  end
-
-  # DELETE /users/1 or /users/1.json
-  def destroy
-    @user.destroy!
-
-    respond_to do |format|
-      format.html { redirect_to users_path, notice: "User was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
     end
   end
 
