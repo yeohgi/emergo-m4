@@ -1,24 +1,29 @@
-# README
+# WebEmergo
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A two-player Emergo game built with Rails.
 
-Things you may want to cover:
+## Run locally
 
-* Ruby version
+Use Ruby 3.3.5. From this folder, run:
 
-* System dependencies
+```bash
+gem install bundler -v 2.5.16
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Configuration
+Open `http://localhost:3000`. To try a game, sign in with two accounts using
+separate browser profiles or one regular and one private window. Send a
+challenge from one account and accept it with the other. White goes first.
 
-* Database creation
+## Course server
 
-* Database initialization
+The group port is 36010. Once the app is set up on the server, start it with:
 
-* How to run the test suite
+```bash
+bin/rails server -b 0.0.0.0 -p 36010
+```
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+The planned address is `http://cis3260.socs.uoguelph.ca:36010/`.
+We haven't verified the server setup yet.
