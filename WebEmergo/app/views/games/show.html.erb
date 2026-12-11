@@ -1,22 +1,22 @@
 <%# Subscribes to the broadcasts_refreshes from game.rb so the page will reload automatically when opponents take their turn (the game changes / gets saved) %>
 <%= turbo_stream_from @game %>
 
-<%# The rules page has a Back link that returns here %>
-<%= link_to "? Rules", rules_path, class: "back-btn" %>
-
-<div class="game-header">
-  <h1>Emergo Game</h1>
-  <h2>Players</h2>
-  <h3><%= @game.inviter.username %> VS. <%= @game.invitee.username %></h3>
+<%# Player strip indicator %>
+<% turn_now = finished_game?(@state) ? nil : @state.current_color %>
+<div class="player-strip">
+  <span class="player <%= 'on-turn' if turn_now == :WHITE %>">
+    <span class="swatch white"></span><%= @game.white.username %>
+  </span>
+  <span class="vs">vs</span>
+  <span class="player <%= 'on-turn' if turn_now == :BLACK %>">
+    <span class="swatch black"></span><%= @game.black.username %>
+  </span>
 </div>
 
 <% opponent_color = opposite_color(@current_user_color) %>
 <% turn_color = @state.current_color %>
 
 <% rows, cols = @state.board_size %>
-
-<br>
-<hr>
 
 <%# Flash messages (errors)#%>
 <% content_for :custom_flash, true %>
@@ -29,13 +29,10 @@
 
 <table class="board">
 
-    <%# Column axis: a "Column" title above the numbered column labels %>
+    <%# Column numbers %>
     <thead>
-        <tr>
-            <th class="axis corner" colspan="2" rowspan="2"></th>
-            <th class="axis axis-title" colspan="<%= cols %>">Column</th>
-        </tr>
-        <tr class="axis col-num">
+        <tr class="col-num">
+            <th class="axis"></th>
             <% cols.times do |c| %>
                 <th class="axis"><%= c %></th>
             <% end %>
@@ -45,10 +42,7 @@
     <%# Loop over rows and cols %>
     <% rows.times do |r| %>
         <tr>
-        <%# Row axis: a "Row" title down the side (first row only), then the numbered row label %>
-        <% if r == 0 %>
-            <th class="axis axis-title row-title" rowspan="<%= rows %>">Row</th>
-        <% end %>
+        <%# Row number %>
         <th class="axis row-num"><%= r %></th>
         <% cols.times do |c| coord = Coordinate.new(r, c) %>
 
@@ -136,5 +130,3 @@
 </div>
 
 </div>
-<br>
-<%= link_to "Go Back Home", home_path, class: "back-btn" %>
