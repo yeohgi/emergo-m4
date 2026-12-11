@@ -1,84 +1,81 @@
 <%# Subscribes to the broadcasts_refreshes from user.rb so the page will reload automatically when it changes %>
 <%= turbo_stream_from current_user %>
 
-<%# Header: title on the left, sign out on the right %>
-<div class="home-header">
-    <h1>Home</h1>
-    <%= button_to "Sign Out", signout_path, method: :delete %>
+<%# Work out whose move it is in each active game once, so the subtitle and the list agree %>
+<% my_turn = ->(game) { game.emergo.game_state.current_color.to_s.casecmp?(game.color_for(current_user).to_s) } %>
+<% turns_waiting = @active.count { |game| my_turn.call(game) } %>
+
+<div class="home-top">
+    <div>
+        <h1>Welcome, <%= current_user.username %></h1>
+        <p class="home-sub">
+            <%= pluralize(@active.size, "game") %> in progress
+            <% if @active.any? %>- it's your move in <%= turns_waiting %><% end %>
+        </p>
+    </div>
+    <%= button_to "+ New challenge", new_game_path, method: :get, class: "btn-accent" %>
 </div>
-
-<p> <strong> Welcome <%= current_user.username %>! </strong> </p>
-
-<p> Start a new game by challenging another user, or play your active ones.</p>
-
-<%= button_to "Challenge a Player", new_game_path, method: :get %>
 
 <%# Active games first, since that is what players come back for %>
 <section class="home-section">
-    <h2>Active Games (<%= @active.size %>)</h2>
+    <h2>Your games</h2>
     <% if @active.empty? %>
-        <p>No active games.</p>
+        <p class="muted">No active games. Challenge someone to start one.</p>
     <% else %>
-        <ul>
-            <% @active.each do |game| %>
-                <li>
-                    vs <%= game.opponent_for(current_user).username %>
-                    - <%= link_to "Resume and play", game_path(game) %>
-                </li>
-            <% end %>
-        </ul>
+        <% @active.each do |game| %>
+            <% state = game.emergo.game_state %>
+            <% mine = my_turn.call(game) %>
+            <div class="game-row <%= 'waiting' unless mine %>">
+                <%= mini_board(state) %>
+                <div class="game-info">
+                    <strong>vs <%= game.opponent_for(current_user).username %></strong>
+                    <span class="meta">You are <%= game.color_for(current_user).to_s.downcase %> - Phase: <%= state.current_phase.to_s.downcase %></span>
+                </div>
+                <span class="turn-badge <%= mine ? 'yours' : 'theirs' %>"><%= mine ? "Your turn" : "Their turn" %></span>
+                <%= link_to (mine ? "Play" : "View"), game_path(game), class: "game-btn #{'primary' if mine}" %>
+            </div>
+        <% end %>
     <% end %>
 </section>
 
-<%# Challenges: received and sent side by side %>
 <div class="home-columns">
 
+    <%# Challenges: received and sent %>
     <section class="home-section">
-        <h2>Challenges Received (<%= @incoming.size %>)</h2>
-        <% if @incoming.empty? %>
-            <p>No pending challenges received.</p>
-        <% else %>
-            <ul>
-                <% @incoming.each do |game| %>
-                    <li>
-                        <%= game.inviter.username %> challenged you! You play as <%= game.color_for(current_user) %>
-                        <%= button_to "Accept", accept_game_path(game), method: :patch, form: { class: "inline-form" } %>
-                        <%= button_to "Decline", decline_game_path(game), method: :patch, form: { class: "inline-form" } %>
-                    </li>
-                <% end %>
-            </ul>
+        <h2>Challenges</h2>
+        <% @incoming.each do |game| %>
+            <div class="list-row">
+                <span><strong><%= game.inviter.username %></strong> wants to play <span class="meta">- you play <%= game.color_for(current_user).to_s.downcase %></span></span>
+                <span class="row-actions">
+                    <%= button_to "Accept", accept_game_path(game), method: :patch, class: "outline-btn", form: { class: "inline-form" } %>
+                    <%= button_to "Decline", decline_game_path(game), method: :patch, class: "outline-btn subtle", form: { class: "inline-form" } %>
+                </span>
+            </div>
+        <% end %>
+        <% @outgoing.each do |game| %>
+            <div class="list-row">
+                <span>Waiting for <strong><%= game.invitee.username %></strong> to respond</span>
+            </div>
+        <% end %>
+        <% if @incoming.empty? && @outgoing.empty? %>
+            <p class="muted">No pending challenges.</p>
         <% end %>
     </section>
 
+    <%# Finished Games last so that they do not clutter the interface as they pile up %>
     <section class="home-section">
-        <h2>Challenges Sent (<%= @outgoing.size %>)</h2>
-        <% if @outgoing.empty? %>
-            <p>No pending challenges sent.</p>
+        <h2>Finished games</h2>
+        <% if @finished.empty? %>
+            <p class="muted">Finished games will show up here.</p>
         <% else %>
-            <ul>
-                <% @outgoing.each do |game| %>
-                    <li>Waiting for <strong> <%= game.invitee.username %> </strong> to respond.</li>
-                <% end %>
-            </ul>
+            <% @finished.each do |game| %>
+                <div class="list-row">
+                    <span><strong>vs <%= game.opponent_for(current_user).username %></strong>
+                        <span class="meta">- <%= game_result_text(game, game.emergo.game_state) %></span></span>
+                    <%= link_to "View", game_path(game), class: "game-btn" %>
+                </div>
+            <% end %>
         <% end %>
     </section>
 
 </div>
-
-<%# Finished Games last so that they do not clutter the interface as they pile up %>
-<section class="home-section">
-    <h2>Finished Games (<%= @finished.size %>)</h2>
-    <% if @finished.empty? %>
-        <p>No finished games.</p>
-    <% else %>
-        <ul>
-            <% @finished.each do |game| %>
-                <li>
-                    vs <%= game.opponent_for(current_user).username %>
-                    - <%= game_result_text(game, game.emergo.game_state) %>
-                    - <%= link_to "View board", game_path(game) %>
-                </li>
-            <% end %>
-        </ul>
-    <% end %>
-</section>

@@ -18,17 +18,34 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%# Pages that place the flash messages themselves (e.g. the game page) set content_for :custom_flash %>
-    <% unless content_for?(:custom_flash) %>
-      <p style="color: red"><%= alert %></p>
-      <p style="color: green"><%= notice %></p>
-    <% end %>
-    <%= yield %>
+    <header class="site-header">
+      <%= link_to "Emergo", (current_user ? home_path : root_path), class: "site-title" %>
+      <nav class="site-nav">
+        <%= link_to "Rules", rules_path, class: "nav-btn" unless current_page?(rules_path) %>
+        <% if current_user %>
+          <%= link_to "Home", home_path, class: "nav-btn" %>
+          <%= button_to "Sign Out", signout_path, method: :delete, class: "nav-btn", form: { class: "inline-form" } %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="page">
+      <%# Pages that place the flash messages themselves (e.g. the game page) set content_for :custom_flash %>
+      <% unless content_for?(:custom_flash) %>
+        <p class="flash-alert"><%= alert %></p>
+        <p class="flash-notice"><%= notice %></p>
+      <% end %>
+      <%= yield %>
+    </main>
   </body>
 </html>
